@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drone Security Analyst Agent</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --critical: #ef4444;
+      --high: #f97316;
+      --medium: #eab308;
+      --ok: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: background 0.15s;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      background: #1f2937;
+      border: 1px solid #374151;
+    }
+    .btn-secondary:hover { background: #374151; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.8rem; font-weight: 700; margin-top: 6px; }
+
+    .summary-card {
+      margin-bottom: 20px;
+      border-left: 4px solid var(--accent);
+    }
+    .summary-card h2 { margin: 0 0 8px; font-size: 1rem; color: #93c5fd; }
+    .summary-text { margin: 0; font-size: 1.02rem; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 850px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.05rem; }
+
+    .alert-item {
+      padding: 12px;
+      border-radius: 8px;
+      background: #0f172a;
+      border-left: 4px solid var(--medium);
+      margin-bottom: 10px;
+    }
+    .alert-CRITICAL { border-left-color: var(--critical); }
+    .alert-HIGH { border-left-color: var(--high); }
+    .alert-MEDIUM { border-left-color: var(--medium); }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-right: 6px;
+      color: #fff;
+    }
+    .badge-CRITICAL { background: var(--critical); }
+    .badge-HIGH { background: var(--high); }
+    .badge-MEDIUM { background: var(--medium); color: #111; }
+    .alert-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .alert-msg { font-size: 0.92rem; }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .chip {
+      background: #1f2937;
+      border: 1px solid #374151;
+      color: #d1d5db;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .chip:hover { background: #374151; }
+
+    input, select, textarea {
+      background: #0f172a;
+      border: 1px solid #374151;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .input-row > input { flex: 1; min-width: 140px; }
+    .qa-answer {
+      background: #0f172a;
+      border: 1px solid #1e3a8a;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    .tag {
+      display: inline-block;
+      background: #1e293b;
+      color: #93c5fd;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      margin: 2px 3px 2px 0;
+    }
+    .empty { color: var(--muted); font-size: 0.9rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    #statusMsg { font-size: 0.85rem; color: var(--ok); margin-left: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Drone Security Analyst Agent</h1>
+        <p class="subtitle">Hybrid Rule Engine + Gemini AI • SQLite Frame-by-Frame Index</p>
+      </div>
+      <div>
+        <button id="analyzeBtn" onclick="runAnalysis()">Run Patrol Analysis</button>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Frames Indexed</div>
+        <div class="kpi-value" id="kpiFrames">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Active Alerts</div>
+        <div class="kpi-value" id="kpiAlerts" style="color: var(--high);">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Truck Sightings</div>
+        <div class="kpi-value" id="kpiTrucks" style="color: #60a5fa;">—</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Person Sightings</div>
+        <div class="kpi-value" id="kpiPersons" style="color: #c084fc;">—</div>
+      </div>
+    </div>
+
+    <div class="card summary-card">
+      <h2>Executive AI Summary (1-Sentence Patrol Report)</h2>
+      <p class="summary-text" id="summaryText">Click <strong>Run Patrol Analysis</strong> to process the simulated drone feed, index every frame, raise security alerts, and generate an AI summary.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2>Security & Safety Alerts</h2>
+        <div id="alertsContainer"><p class="empty">No analysis run yet.</p></div>
+      </div>
+
+      <div class="card">
+        <h2>Ask the Agent (Follow-up Q&A)</h2>
+        <div class="chip-row">
+          <span class="chip" onclick="setQuestion('How many times did the blue Ford F150 enter the property?')">Blue Ford F150 count?</span>
+          <span class="chip" onclick="setQuestion('What were the most serious security alerts today?')">Most serious alerts?</span>
+          <span class="chip" onclick="setQuestion('Was the morning security guard flagged as a threat?')">Guard flagged?</span>
+        </div>
+        <div class="input-row">
+          <input id="questionInput" type="text" placeholder="Ask about vehicles, people, zones, or timestamps..." />
+          <button onclick="askAgent()" id="askBtn">Ask</button>
+        </div>
+        <div id="qaOutput"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 20px;">
+      <h2>Searchable Frame-by-Frame Index</h2>
+      <div class="input-row">
+        <input id="searchQuery" type="text" placeholder="Search object, zone, or text (e.g. truck, gate, dog)" />
+        <input id="timeFrom" type="text" placeholder="From HH:MM (e.g. 09:00)" style="max-width: 190px;" />
+        <input id="timeTo" type="text" placeholder="To HH:MM (e.g. 18:30)" style="max-width: 190px;" />
+        <button onclick="searchFrames()">Search</button>
+        <button class="btn-secondary" onclick="resetSearch()">Reset</button>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Time</th>
+              <th>Zone</th>
+              <th>Alt</th>
+              <th>Description</th>
+              <th>Objects</th>
+            </tr>
+          </thead>
+          <tbody id="framesBody">
+            <tr><td colspan="6" class="empty">Run patrol analysis to load indexed frames.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live Demo: Inject Custom Drone Frame</h2>
+      <p class="subtitle" style="margin-bottom: 12px;">Test how the rule engine and index react immediately to a brand-new emergency frame.</p>
+      <div class="form-grid">
+        <input id="newId" type="number" value="16" placeholder="Frame ID" />
+        <input id="newTime" type="text" value="02:15" placeholder="HH:MM (e.g. 02:15)" />
+        <input id="newZone" type="text" value="Restricted Server Room" placeholder="Zone" />
+        <input id="newAlt" type="number" value="11" placeholder="Altitude (m)" />
+        <input id="newObjects" type="text" value="person" placeholder="Objects (comma separated)" />
+      </div>
+      <div class="input-row">
+        <input id="newDesc" type="text" value="Unknown person standing near the restricted server room door." placeholder="Frame description" />
+        <button onclick="addCustomFrame()">Inject Frame</button>
+        <span id="statusMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function runAnalysis() {
+      const btn = document.getElementById("analyzeBtn");
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+      try {
+        const res = await fetch("/api/analyze", { method: "POST" });
+        const data = await res.json();
+
+        document.getElementById("kpiFrames").textContent = data.stats.frames_indexed;
+        document.getElementById("kpiAlerts").textContent = data.stats.alerts_raised;
+        document.getElementById("kpiTrucks").textContent = data.object_counts["truck"] || 0;
+        document.getElementById("kpiPersons").textContent = data.object_counts["person"] || 0;
+        document.getElementById("summaryText").textContent = data.summary;
+
+        renderAlerts(data.alerts);
+        renderFrames(data.frames);
+      } catch (err) {
+        alert("Failed to run analysis: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Run Patrol Analysis";
+      }
+    }
+
+    function renderAlerts(alerts) {
+      const box = document.getElementById("alertsContainer");
+      if (!alerts || alerts.length === 0) {
+        box.innerHTML = '<p class="empty">No alerts raised.</p>';
+        return;
+      }
+      box.innerHTML = alerts.map(a => `
+        <div class="alert-item alert-${a.severity}">
+          <div class="alert-meta">
+            <span class="badge badge-${a.severity}">${a.severity}</span>
+            <strong>${a.rule_name}</strong> • Frame #${a.frame_id} • ${a.timestamp} • ${a.zone}
+          </div>
+          <div class="alert-msg">${a.message}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderFrames(frames) {
+      const body = document.getElementById("framesBody");
+      if (!frames || frames.length === 0) {
+        body.innerHTML = '<tr><td colspan="6" class="empty">No matching frames found.</td></tr>';
+        return;
+      }
+      body.innerHTML = frames.map(f => `
+        <tr>
+          <td>#${f.frame_id}</td>
+          <td>${f.timestamp}</td>
+          <td>${f.zone}</td>
+          <td>${f.altitude_m}m</td>
+          <td>${f.description}</td>
+          <td>${(f.objects || []).map(o => `<span class="tag">${o}</span>`).join("") || '<span class="empty">—</span>'}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function searchFrames() {
+      const q = document.getElementById("searchQuery").value.trim();
+      const tFrom = document.getElementById("timeFrom").value.trim();
+      const tTo = document.getElementById("timeTo").value.trim();
+
+      const params = new URLSearchParams();
+      if (q) params.set("object_query", q);
+      if (tFrom) params.set("time_from", tFrom);
+      if (tTo) params.set("time_to", tTo);
+
+      const res = await fetch("/api/frames?" + params.toString());
+      const data = await res.json();
+      renderFrames(data.frames);
+    }
+
+    function resetSearch() {
+      document.getElementById("searchQuery").value = "";
+      document.getElementById("timeFrom").value = "";
+      document.getElementById("timeTo").value = "";
+      searchFrames();
+    }
+
+    function setQuestion(text) {
+      document.getElementById("questionInput").value = text;
+    }
+
+    async function askAgent() {
+      const q = document.getElementById("questionInput").value.trim();
+      if (!q) return;
+      const btn = document.getElementById("askBtn");
+      const out = document.getElementById("qaOutput");
+      btn.disabled = true;
+      btn.textContent = "Thinking...";
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: q }),
+        });
+        const data = await res.json();
+        out.innerHTML = `<div class="qa-answer">${data.answer || data.detail}</div>`;
+      } catch (err) {
+        out.innerHTML = `<div class="qa-answer">Error: ${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ask";
+      }
+    }
+
+    async function addCustomFrame() {
+      const payload = {
+        frame_id: Number(document.getElementById("newId").value),
+        timestamp: document.getElementById("newTime").value.trim(),
+        zone: document.getElementById("newZone").value.trim(),
+        altitude_m: Number(document.getElementById("newAlt").value),
+        description: document.getElementById("newDesc").value.trim(),
+        objects: document.getElementById("newObjects").value.split(",").map(s => s.trim()).filter(Boolean),
+      };
+      const res = await fetch("/api/frames/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      document.getElementById("statusMsg").textContent =
+        `Added Frame #${data.added_frame} (${data.new_alerts.length} new alert(s))`;
+      document.getElementById("newId").value = payload.frame_id + 1;
+      searchFrames();
+      if (data.new_alerts.length > 0) {
+        const cur = document.getElementById("alertsContainer");
+        const extra = data.new_alerts.map(a => `
+          <div class="alert-item alert-${a.severity}">
+            <div class="alert-meta">
+              <span class="badge badge-${a.severity}">${a.severity}</span>
+              <strong>${a.rule_name}</strong> • Frame #${a.frame_id} • ${a.timestamp} • ${a.zone}
+            </div>
+            <div class="alert-msg">${a.message}</div>
+          </div>
+        `).join("");
+        cur.innerHTML = extra + cur.innerHTML;
+      }
+    }
+  </script>
+</body>
+</html>

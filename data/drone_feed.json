@@ -1,0 +1,122 @@
+[
+  {
+    "frame_id": 1,
+    "timestamp": "00:05",
+    "zone": "Main Gate",
+    "altitude_m": 15,
+    "description": "One person wearing a dark hoodie standing still near the main gate lock for over 2 minutes.",
+    "objects": ["person"]
+  },
+  {
+    "frame_id": 2,
+    "timestamp": "00:12",
+    "zone": "Main Gate",
+    "altitude_m": 12,
+    "description": "Same person in a dark hoodie walking back and forth slowly along the main gate fence.",
+    "objects": ["person"]
+  },
+  {
+    "frame_id": 3,
+    "timestamp": "00:45",
+    "zone": "Perimeter Wall",
+    "altitude_m": 22,
+    "description": "All clear along the north perimeter wall. Streetlights on, no movement detected.",
+    "objects": []
+  },
+  {
+    "frame_id": 4,
+    "timestamp": "06:30",
+    "zone": "Parking Lot",
+    "altitude_m": 20,
+    "description": "Empty parking lot at sunrise. Wet pavement from morning dew.",
+    "objects": []
+  },
+  {
+    "frame_id": 5,
+    "timestamp": "08:15",
+    "zone": "Main Gate",
+    "altitude_m": 18,
+    "description": "Security guard in uniform opening the main gate for the morning shift.",
+    "objects": ["person", "guard"]
+  },
+  {
+    "frame_id": 6,
+    "timestamp": "09:10",
+    "zone": "Main Gate",
+    "altitude_m": 18,
+    "description": "White delivery van entering through the main gate carrying cardboard parcels.",
+    "objects": ["van", "vehicle"]
+  },
+  {
+    "frame_id": 7,
+    "timestamp": "09:20",
+    "zone": "Garage",
+    "altitude_m": 14,
+    "description": "White delivery van parked outside the garage loading bay. Driver unloading boxes.",
+    "objects": ["van", "vehicle", "person"]
+  },
+  {
+    "frame_id": 8,
+    "timestamp": "11:05",
+    "zone": "Backyard",
+    "altitude_m": 16,
+    "description": "Stray brown dog running across the backyard lawn near the garden.",
+    "objects": ["dog", "animal"]
+  },
+  {
+    "frame_id": 9,
+    "timestamp": "12:00",
+    "zone": "Garage",
+    "altitude_m": 18,
+    "description": "Blue Ford F150 pickup truck spotted entering the garage driveway.",
+    "objects": ["truck", "blue ford f150", "vehicle"]
+  },
+  {
+    "frame_id": 10,
+    "timestamp": "12:15",
+    "zone": "Main Gate",
+    "altitude_m": 20,
+    "description": "Blue Ford F150 pickup truck exiting the property through the main gate.",
+    "objects": ["truck", "blue ford f150", "vehicle"]
+  },
+  {
+    "frame_id": 11,
+    "timestamp": "14:40",
+    "zone": "Restricted Rooftop",
+    "altitude_m": 25,
+    "description": "Unidentified person climbing the ladder onto the restricted rooftop generator area.",
+    "objects": ["person"]
+  },
+  {
+    "frame_id": 12,
+    "timestamp": "16:20",
+    "zone": "Parking Lot",
+    "altitude_m": 20,
+    "description": "Two parked silver sedans inside marked bays. No suspicious activity.",
+    "objects": ["car", "vehicle"]
+  },
+  {
+    "frame_id": 13,
+    "timestamp": "18:05",
+    "zone": "Main Gate",
+    "altitude_m": 18,
+    "description": "Blue Ford F150 pickup truck returning and entering through the main gate again.",
+    "objects": ["truck", "blue ford f150", "vehicle"]
+  },
+  {
+    "frame_id": 14,
+    "timestamp": "18:20",
+    "zone": "Garage",
+    "altitude_m": 15,
+    "description": "Blue Ford F150 parked at the garage. Headlights off.",
+    "objects": ["truck", "blue ford f150", "vehicle"]
+  },
+  {
+    "frame_id": 15,
+    "timestamp": "23:45",
+    "zone": "Main Gate",
+    "altitude_m": 18,
+    "description": "Night patrol complete. Gate closed and locked, lights normal, no movement.",
+    "objects": []
+  }
+]
